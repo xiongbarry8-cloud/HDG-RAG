@@ -1,0 +1,1 @@
+Retrieval-Augmented Generation (RAG) combines retrieval with language model generation. Graph-Walk Compression reduces context size while preserving graph structure. Evaluation metrics such as recall and precision measure retrieval quality.

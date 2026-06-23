@@ -1,0 +1,41 @@
+# Secrets
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg
+
+# Virtual / conda markers
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Logs and runtime
+logs/
+*.log
+nohup.out
+
+# Large / generated data
+data/merged_markdown_content_for_ingest.jsonl
+data/.ipynb_checkpoints/
+hdg_rag_kg/data/outputs/**/*
+!hdg_rag_kg/data/outputs/
+!hdg_rag_kg/data/outputs/test_report_stage1_to_stage3.md
+
+# Failed LLM outputs
+failed_llm_outputs/

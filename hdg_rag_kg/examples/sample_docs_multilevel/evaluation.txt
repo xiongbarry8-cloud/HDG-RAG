@@ -1,0 +1,1 @@
+The MMLU dataset evaluates language models across multiple subjects. Benchmark metrics include accuracy and F1 score. Evaluation pipelines compare RAG systems on downstream QA tasks.

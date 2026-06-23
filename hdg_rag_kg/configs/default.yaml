@@ -1,0 +1,103 @@
+chunking:
+  chunk_size: 800
+  overlap: 100
+
+llm:
+  mode: local
+  temperature: 0.0
+  max_tokens: 2048
+
+local_llm:
+  base_url: ${LOCAL_LLM_BASE_URL}
+  api_key: ${LOCAL_LLM_API_KEY}
+  model: ${LOCAL_LLM_MODEL}
+
+api_llm:
+  base_url: ${API_LLM_BASE_URL}
+  api_key: ${API_LLM_API_KEY}
+  model: ${API_LLM_MODEL}
+
+entity_extraction:
+  batch_size: 1
+  save_every: 1
+
+relation_extraction:
+  batch_size: 1
+  save_every: 1
+
+entity_resolution:
+  enable_llm_resolution: false
+  fuzzy_threshold: 0.9
+
+community:
+  algorithm: recursive_greedy_modularity
+  max_depth: 3
+  min_community_size: 5
+  min_split_size: 10
+  min_modularity_gain: 0.01
+  include_root: true
+  assign_singletons_to_parent: true
+  predicate_neighbor_threshold: 0.2
+
+directory_card:
+  top_k_entities: 10
+  top_k_relations: 10
+  max_evidence_snippets: 10
+
+directory_index:
+  entity_overlap_threshold: 0.3
+  predicate_overlap_threshold: 0.2
+  keyword_overlap_threshold: 0.2
+  embedding_similarity_threshold: 0.5
+  add_cross_community_edges: true
+  add_sibling_edges: true
+
+navigation:
+  start_community: COMM_ROOT
+  max_depth: 3
+  beam_size: 3
+  max_candidates_per_step: 20
+  min_confidence: 0.3
+  include_neighbors: true
+  neighbor_top_k: 5
+  fallback_enabled: true
+  fallback_method: keyword_tfidf
+  save_trace: true
+  stop_when_leaf: true
+  allow_intermediate_candidates: true
+  llm_temperature: 0.0
+  llm_max_tokens: 2048
+
+compression:
+  graph_walk:
+    max_depth: 3
+    max_fanout: 10
+    top_k_paths: 20
+    min_path_score: 0.2
+    token_budget: 4000
+    include_distractor_paths: false
+    max_distractor_paths: 3
+    include_neighbor_communities: true
+    neighbor_top_k: 5
+    cooccurrence_expansion_enabled: true
+    max_cooccurrence_entities: 20
+    min_cooccurrence_score: 0.3
+    fallback_to_community_context: true
+
+  query_analysis:
+    use_llm: true
+    llm_temperature: 0.0
+    llm_max_tokens: 1024
+    default_expected_hops: 2
+
+  scoring:
+    relation_match_weight: 0.35
+    node_relevance_weight: 0.20
+    evidence_relevance_weight: 0.20
+    community_relevance_weight: 0.10
+    target_type_match_weight: 0.10
+    path_length_penalty_weight: 0.05
+    hub_penalty_weight: 0.05
+
+storage:
+  save_intermediate: true

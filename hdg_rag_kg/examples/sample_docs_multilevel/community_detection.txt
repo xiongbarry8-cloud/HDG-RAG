@@ -1,0 +1,1 @@
+Community detection algorithms include greedy modularity, Leiden, and Louvain. Hierarchical community structure enables multi-level directory navigation. Directory cards summarize each community for LLM-guided navigation.

@@ -1,0 +1,1 @@
+GraphRAG is a system that builds a knowledge graph from source documents by extracting entities and relationships. Community detection is used to group related entities into hierarchical communities. Community summaries help retrieve relevant graph context for question answering.

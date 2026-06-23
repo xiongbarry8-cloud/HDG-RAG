@@ -1,0 +1,1 @@
+Knowledge graphs store entities and relations in a structured format. SPARQL is a query language for RDF knowledge graphs. SPARQL-CoT combines chain-of-thought reasoning with graph queries.
